@@ -2,7 +2,7 @@
   "name": "gladys-firmata",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Firmata integration for Gladys Assistant: Arduino boards over TCP.",
   "type": "module",
   "main": "index.js",
   "scripts": {
