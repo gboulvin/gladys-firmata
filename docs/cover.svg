@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#00878d"/>
+  <rect y="360" width="800" height="174" fill="#006e73"/>
+  <!-- Arduino-style board -->
+  <rect x="150" y="70" width="500" height="200" rx="22" fill="#00595e" stroke="#e5f6f6" stroke-width="6"/>
+  <!-- header pins, top and bottom -->
+  <g fill="#e5f6f6">
+    <rect x="200" y="82" width="18" height="26" rx="3"/><rect x="232" y="82" width="18" height="26" rx="3"/>
+    <rect x="264" y="82" width="18" height="26" rx="3"/><rect x="296" y="82" width="18" height="26" rx="3"/>
+    <rect x="328" y="82" width="18" height="26" rx="3"/><rect x="360" y="82" width="18" height="26" rx="3"/>
+    <rect x="392" y="82" width="18" height="26" rx="3"/><rect x="424" y="82" width="18" height="26" rx="3"/>
+    <rect x="200" y="232" width="18" height="26" rx="3"/><rect x="232" y="232" width="18" height="26" rx="3"/>
+    <rect x="264" y="232" width="18" height="26" rx="3"/><rect x="296" y="232" width="18" height="26" rx="3"/>
+    <rect x="328" y="232" width="18" height="26" rx="3"/><rect x="360" y="232" width="18" height="26" rx="3"/>
+  </g>
+  <!-- chip -->
+  <rect x="480" y="125" width="110" height="80" rx="8" fill="#1a1a1a"/>
+  <g fill="#9bb">
+    <rect x="492" y="115" width="8" height="10"/><rect x="512" y="115" width="8" height="10"/><rect x="532" y="115" width="8" height="10"/><rect x="552" y="115" width="8" height="10"/><rect x="572" y="115" width="8" height="10"/>
+    <rect x="492" y="205" width="8" height="10"/><rect x="512" y="205" width="8" height="10"/><rect x="532" y="205" width="8" height="10"/><rect x="552" y="205" width="8" height="10"/><rect x="572" y="205" width="8" height="10"/>
+  </g>
+  <!-- signal: a square wave and a PWM pulse train -->
+  <polyline points="190,165 220,165 220,140 270,140 270,190 320,190 320,140 370,140 370,190 420,190 420,165 450,165" fill="none" stroke="#f5a623" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="620" cy="235" r="9" fill="#7ddc7a"/>
+  <!-- name -->
+  <text x="400" y="440" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="110" font-weight="700" fill="#ffffff">Firmata</text>
+  <text x="400" y="494" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#c8ecee">Arduino · Gladys Assistant</text>
+</svg>

@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Firmata integration, created from the Gladys JavaScript template.
+- Firmata integration over TCP (StandardFirmataEthernet / StandardFirmataWiFi boards): a board device with switches, PWM outputs, digital inputs and analog inputs, with automatic reconnection.
+- Scene triggers `input_changed` and `board_connection_changed`, scene actions `set_output`, `set_pwm` and `reconnect_board`, the `board_status` dashboard widget and a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; real catalog descriptions.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, weather provider and demo scene/widget entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-firmata/commits/main

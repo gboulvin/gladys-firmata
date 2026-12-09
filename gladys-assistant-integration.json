@@ -3,176 +3,563 @@
   "type": "device",
   "name": "Firmata",
   "description": {
-    "en": "Firmata-compatible Arduino boards: digital and analog pins, switches, PWM",
-    "fr": "Intégration Firmata pour Gladys Assistant.",
-    "de": "Firmata-Integration für Gladys Assistant.",
-    "es": "Integración de Firmata para Gladys Assistant."
+    "en": "Arduino boards running Firmata: switches, PWM, digital and analog pins",
+    "fr": "Cartes Arduino Firmata : interrupteurs, PWM, broches numériques et analogiques",
+    "de": "Arduino-Boards mit Firmata: Schalter, PWM, digitale und analoge Pins",
+    "es": "Placas Arduino con Firmata: interruptores, PWM, pines digitales y analógicos"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-firmata:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-firmata/main/cover.png",
   "categories": ["protocols"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Flash StandardFirmataEthernet or StandardFirmataWiFi on the board and enter its address. A USB board needs a serial-to-TCP bridge (ser2net, socat).",
+        "fr": "Téléversez StandardFirmataEthernet ou StandardFirmataWiFi sur la carte et saisissez son adresse. Une carte USB demande un pont série-TCP (ser2net, socat).",
+        "de": "Laden Sie StandardFirmataEthernet oder StandardFirmataWiFi auf das Board und geben Sie dessen Adresse an. Ein USB-Board braucht eine Seriell-TCP-Brücke (ser2net, socat).",
+        "es": "Cargue StandardFirmataEthernet o StandardFirmataWiFi en la placa e indique su dirección. Una placa USB necesita un puente serie-TCP (ser2net, socat)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/firmata/",
+          "label": {
+            "en": "Home Assistant Firmata documentation",
+            "fr": "Documentation Firmata de Home Assistant",
+            "de": "Firmata-Dokumentation von Home Assistant",
+            "es": "Documentación de Firmata en Home Assistant"
+          }
+        },
+        {
+          "url": "https://github.com/firmata/arduino",
+          "label": {
+            "en": "Firmata for Arduino",
+            "fr": "Firmata pour Arduino",
+            "de": "Firmata für Arduino",
+            "es": "Firmata para Arduino"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Board address",
+        "fr": "Adresse de la carte",
+        "de": "Adresse des Boards",
+        "es": "Dirección de la placa"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the Firmata board.",
+        "fr": "Adresse IP ou nom d'hôte de la carte Firmata.",
+        "de": "IP-Adresse oder Hostname des Firmata-Boards.",
+        "es": "Dirección IP o nombre de host de la placa Firmata."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "TCP port",
+        "fr": "Port TCP",
+        "de": "TCP-Port",
+        "es": "Puerto TCP"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Port of the Firmata server (3030 by default).",
+        "fr": "Port du serveur Firmata (3030 par défaut).",
+        "de": "Port des Firmata-Servers (standardmäßig 3030).",
+        "es": "Puerto del servidor Firmata (3030 por defecto)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3030,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "digital_outputs",
+      "type": "string",
+      "label": {
+        "en": "Switches (digital outputs)",
+        "fr": "Interrupteurs (sorties numériques)",
+        "de": "Schalter (digitale Ausgänge)",
+        "es": "Interruptores (salidas digitales)"
+      },
+      "description": {
+        "en": "Digital pins to drive on/off, separated by commas.",
+        "fr": "Broches numériques à piloter en marche/arrêt, séparées par des virgules.",
+        "de": "Digitale Pins zum Ein-/Ausschalten, durch Kommas getrennt.",
+        "es": "Pines digitales a encender/apagar, separados por comas."
+      },
+      "placeholder": {
+        "en": "e.g. 13, 7",
+        "fr": "ex. 13, 7",
+        "de": "z. B. 13, 7",
+        "es": "p. ej. 13, 7"
+      },
+      "required": false
+    },
+    {
+      "key": "pwm_outputs",
+      "type": "string",
+      "label": {
+        "en": "PWM outputs",
+        "fr": "Sorties PWM",
+        "de": "PWM-Ausgänge",
+        "es": "Salidas PWM"
+      },
+      "description": {
+        "en": "PWM-capable pins, driven as a 0-100 % level.",
+        "fr": "Broches compatibles PWM, pilotées en niveau de 0 à 100 %.",
+        "de": "PWM-fähige Pins, gesteuert als Pegel von 0 bis 100 %.",
+        "es": "Pines con PWM, controlados como nivel de 0 a 100 %."
+      },
+      "placeholder": {
+        "en": "e.g. 9, 10",
+        "fr": "ex. 9, 10",
+        "de": "z. B. 9, 10",
+        "es": "p. ej. 9, 10"
+      },
+      "required": false
+    },
+    {
+      "key": "digital_inputs",
+      "type": "string",
+      "label": {
+        "en": "Digital inputs",
+        "fr": "Entrées numériques",
+        "de": "Digitale Eingänge",
+        "es": "Entradas digitales"
+      },
+      "description": {
+        "en": "Digital pins to watch (buttons, contacts), separated by commas.",
+        "fr": "Broches numériques à surveiller (boutons, contacts), séparées par des virgules.",
+        "de": "Zu überwachende digitale Pins (Taster, Kontakte), durch Kommas getrennt.",
+        "es": "Pines digitales a vigilar (botones, contactos), separados por comas."
+      },
+      "placeholder": {
+        "en": "e.g. 2, 3",
+        "fr": "ex. 2, 3",
+        "de": "z. B. 2, 3",
+        "es": "p. ej. 2, 3"
+      },
+      "required": false
+    },
+    {
+      "key": "input_pullup",
+      "type": "boolean",
+      "label": {
+        "en": "Internal pull-up on inputs",
+        "fr": "Résistance pull-up interne sur les entrées",
+        "de": "Interner Pull-up an Eingängen",
+        "es": "Pull-up interno en las entradas"
+      },
+      "description": {
+        "en": "Enable the board's pull-up resistor on the digital inputs.",
+        "fr": "Active la résistance pull-up de la carte sur les entrées numériques.",
+        "de": "Aktiviert den Pull-up-Widerstand des Boards an den digitalen Eingängen.",
+        "es": "Activa la resistencia pull-up de la placa en las entradas digitales."
+      },
+      "required": false,
+      "default": false
+    },
+    {
+      "key": "analog_inputs",
+      "type": "string",
+      "label": {
+        "en": "Analog inputs",
+        "fr": "Entrées analogiques",
+        "de": "Analoge Eingänge",
+        "es": "Entradas analógicas"
+      },
+      "description": {
+        "en": "Analog channel numbers (0 for A0, 1 for A1...), read as 0-1023.",
+        "fr": "Numéros de voies analogiques (0 pour A0, 1 pour A1...), lues de 0 à 1023.",
+        "de": "Nummern der analogen Kanäle (0 für A0, 1 für A1 ...), gelesen als 0-1023.",
+        "es": "Números de canales analógicos (0 para A0, 1 para A1...), leídos de 0 a 1023."
+      },
+      "placeholder": {
+        "en": "e.g. 0, 1",
+        "fr": "ex. 0, 1",
+        "de": "z. B. 0, 1",
+        "es": "p. ej. 0, 1"
+      },
+      "required": false
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 20
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "input_changed",
+      "label": {
+        "en": "Digital input changed",
+        "fr": "Entrée numérique modifiée",
+        "de": "Digitaler Eingang geändert",
+        "es": "Entrada digital modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A digital input of the board went high or low.",
+        "fr": "Une entrée numérique de la carte est passée à l'état haut ou bas.",
+        "de": "Ein digitaler Eingang des Boards wurde high oder low.",
+        "es": "Una entrada digital de la placa pasó a alto o bajo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Board",
+            "fr": "Carte",
+            "de": "Board",
+            "es": "Placa"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "pin",
+          "type": "number",
+          "label": {
+            "en": "Pin",
+            "fr": "Broche",
+            "de": "Pin",
+            "es": "Pin"
+          },
+          "min": 0,
+          "max": 127
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New level",
+            "fr": "Nouveau niveau",
+            "de": "Neuer Pegel",
+            "es": "Nuevo nivel"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "high",
+              "label": {
+                "en": "High",
+                "fr": "Haut",
+                "de": "High",
+                "es": "Alto"
+              }
+            },
+            {
+              "value": "low",
+              "label": {
+                "en": "Low",
+                "fr": "Bas",
+                "de": "Low",
+                "es": "Bajo"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "pin",
+          "type": "number",
+          "label": {
+            "en": "Pin",
+            "fr": "Broche",
+            "de": "Pin",
+            "es": "Pin"
+          }
+        },
+        {
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New level (high or low)",
+            "fr": "Nouveau niveau (high ou low)",
+            "de": "Neuer Pegel (high oder low)",
+            "es": "Nuevo nivel (high o low)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "board_connection_changed",
+      "label": {
+        "en": "Board connection changed",
+        "fr": "Connexion de la carte modifiée",
+        "de": "Boardverbindung geändert",
+        "es": "Conexión de la placa modificada"
+      },
+      "description": {
+        "en": "The board connected or lost its connection.",
+        "fr": "La carte s'est connectée ou a perdu sa connexion.",
+        "de": "Das Board hat sich verbunden oder die Verbindung verloren.",
+        "es": "La placa se conectó o perdió la conexión."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "options": [
+            {
+              "value": "connected",
+              "label": {
+                "en": "Connected",
+                "fr": "Connectée",
+                "de": "Verbunden",
+                "es": "Conectada"
+              }
+            },
+            {
+              "value": "disconnected",
+              "label": {
+                "en": "Disconnected",
+                "fr": "Déconnectée",
+                "de": "Getrennt",
+                "es": "Desconectada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection (connected or disconnected)",
+            "fr": "Connexion (connected ou disconnected)",
+            "de": "Verbindung (connected oder disconnected)",
+            "es": "Conexión (connected o disconnected)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_output",
+      "label": {
+        "en": "Switch a digital output",
+        "fr": "Piloter une sortie numérique",
+        "de": "Digitalen Ausgang schalten",
+        "es": "Controlar una salida digital"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Turn a configured digital output on or off.",
+        "fr": "Allume ou éteint une sortie numérique configurée.",
+        "de": "Schaltet einen konfigurierten digitalen Ausgang ein oder aus.",
+        "es": "Enciende o apaga una salida digital configurada."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "pin",
+          "type": "number",
+          "label": {
+            "en": "Pin",
+            "fr": "Broche",
+            "de": "Pin",
+            "es": "Pin"
+          },
+          "description": {
+            "en": "A pin listed as a switch.",
+            "fr": "Une broche listée comme interrupteur.",
+            "de": "Ein als Schalter aufgeführter Pin.",
+            "es": "Un pin listado como interruptor."
+          },
+          "required": true,
+          "min": 0,
+          "max": 127
+        },
+        {
+          "key": "state",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "done",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Done",
+            "fr": "Terminé",
+            "de": "Erledigt",
+            "es": "Hecho"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_pwm",
+      "label": {
+        "en": "Set a PWM level",
+        "fr": "Régler un niveau PWM",
+        "de": "PWM-Pegel einstellen",
+        "es": "Ajustar un nivel PWM"
+      },
+      "description": {
+        "en": "Set a configured PWM output between 0 and 100 %.",
+        "fr": "Règle une sortie PWM configurée entre 0 et 100 %.",
+        "de": "Stellt einen konfigurierten PWM-Ausgang zwischen 0 und 100 % ein.",
+        "es": "Ajusta una salida PWM configurada entre 0 y 100 %."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "pin",
+          "type": "number",
+          "label": {
+            "en": "Pin",
+            "fr": "Broche",
+            "de": "Pin",
+            "es": "Pin"
+          },
+          "description": {
+            "en": "A pin listed as a PWM output.",
+            "fr": "Une broche listée comme sortie PWM.",
+            "de": "Ein als PWM-Ausgang aufgeführter Pin.",
+            "es": "Un pin listado como salida PWM."
+          },
+          "required": true,
+          "min": 0,
+          "max": 127
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Pegel (%)",
+            "es": "Nivel (%)"
+          },
+          "required": true,
+          "default": 100,
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Done",
+            "fr": "Terminé",
+            "de": "Erledigt",
+            "es": "Hecho"
+          }
+        }
+      ]
+    },
+    {
+      "key": "reconnect_board",
+      "label": {
+        "en": "Reconnect the board",
+        "fr": "Reconnecter la carte",
+        "de": "Board neu verbinden",
+        "es": "Reconectar la placa"
+      },
+      "description": {
+        "en": "Drop the connection to the board and open it again.",
+        "fr": "Coupe la connexion à la carte et la rouvre.",
+        "de": "Trennt die Verbindung zum Board und baut sie neu auf.",
+        "es": "Corta la conexión con la placa y la vuelve a abrir."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Done",
+            "fr": "Terminé",
+            "de": "Erledigt",
+            "es": "Hecho"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "board_status",
+      "label": {
+        "en": "Firmata board",
+        "fr": "Carte Firmata",
+        "de": "Firmata-Board",
+        "es": "Placa Firmata"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Connection, firmware and live pin values, with a reconnect button.",
+        "fr": "Connexion, firmware et valeurs des broches en direct, avec un bouton de reconnexion.",
+        "de": "Verbindung, Firmware und Live-Pinwerte, mit Neuverbinden-Taste.",
+        "es": "Conexión, firmware y valores de pines en directo, con botón de reconexión."
+      },
+      "icon": "cpu",
       "action_timeout_seconds": 15
     }
   ]
