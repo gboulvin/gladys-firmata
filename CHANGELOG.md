@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - Firmata integration over TCP (StandardFirmataEthernet / StandardFirmataWiFi boards): a board device with switches, PWM outputs, digital inputs and analog inputs, with automatic reconnection.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and demo scene/widget entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-firmata/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-firmata/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-firmata/releases/tag/v1.1.0
